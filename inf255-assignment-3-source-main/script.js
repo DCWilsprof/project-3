@@ -123,24 +123,8 @@ function toggleAdoption(animalId) {
 function updateDisplay() {
   /*
    * TODO #3: Prepare the animals the user wants to see.
-   *
-   * 1. Begin with a copy of the animals array (use slice()).
-   * 2. If activeFilter is "available", use filter() to keep animals
-   *    whose adopted value is false.
-   * 3. If activeFilter is "adopted", use filter() to keep animals
-   *    whose adopted value is true.
-   * 4. If activeSort is "name", sort the result alphabetically by name.
-   * 5. If activeSort is "age", sort the result from youngest to oldest.
-   * 6. Pass the finished array to displayAnimals().
-   * 7. Call updateCount().
-   *
-   * Required comment: explain in your own words why you sort a copy
-   * instead of sorting the animals array itself.
-   *
-   * Note: When this TODO is complete, the Adopt and Return buttons will
-   * work. The filter buttons and sort menu won't do anything until TODO #5
-   * is complete, because nothing changes activeFilter or activeSort yet.
    */
+
   // .slice creates a copy of the animal array
   let filteredAnimals = animals.slice();
   // the function that defines filtered animals sorting them by avalability not leting you see animals that are adopted.
