@@ -74,12 +74,45 @@ function displayAnimals(animalArray) {
    * start working after TODOs #2 and #3 are complete.
    */
 
-  const card = animalArray.foreach(animals) {
+  animalArray.forEach(function (animal) {
+    const card = document.createElement("div");
+    card.classList.add("animal-card");
 
-  };
-  console.log(card);
+    if (animal.adopted) {
+      card.classList.add("adopted");
+    }
+
+    const name = document.createElement("h3");
+    name.textContent = animal.name;
+
+    const species = document.createElement("p");
+    species.textContent = "Species: " + animal.species;
+
+    const age = document.createElement("p");
+    age.textContent = "Age: " + animal.age;
+
+    const status = document.createElement("p");
+    status.textContent = animal.adopted ? "Adopted" : "Available";
+
+    const button = document.createElement("button");
+    button.textContent = animal.adopted ? "Return" : "Adopt";
+
+    // The callback runs when the user clicks the button.
+    // It knows which animal to change because we pass that animal's ID.
+    button.addEventListener("click", function () {
+      toggleAdoption(animal.id);
+    });
+
+    card.appendChild(name);
+    card.appendChild(species);
+    card.appendChild(age);
+    card.appendChild(status);
+    card.appendChild(button);
+
+    animalList.appendChild(card);
+  });
 }
-console.log(displayAnimals)
+
 // ------------------------------------
 // Adopt or Return an Animal
 // ------------------------------------
@@ -97,8 +130,19 @@ function toggleAdoption(animalId) {
    * clicking a button changes the animal's adopted value, but the page
    * won't redraw, so it will look like nothing happened.
    */
-}
 
+  const animal = animals.find(function (animal) {
+    return animal.id === animalId;
+  });
+
+  if (!animal) {
+    return;
+  }
+
+  animal.adopted = !animal.adopted;
+
+  updateDisplay();
+}
 // ------------------------------------
 // Filter, Sort, and Update
 // ------------------------------------
