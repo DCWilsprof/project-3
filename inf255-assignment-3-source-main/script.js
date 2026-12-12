@@ -53,56 +53,37 @@ function displayAnimals(animalArray) {
 
   /*
    * TODO #1: Display the animal cards.
-   *
-   * Use forEach() to loop through animalArray. For each animal:
-   *
-   *
-   * 1. Create an element for the card and add the "animal-card" class.
-   * 2. If the animal is adopted, also add the "adopted" class.
-   * 3. Create elements showing its name, species, age, and status
-   *    ("Available" or "Adopted").
-   * 4. Create a button labeled "Adopt" or "Return".
-   * 5. Add a click listener to the button. Its callback should call
-   *    toggleAdoption() and pass the animal's id.
-   * 6. Append the completed card to animalList.
-   *
-   * Required comment: above your click listener, explain in your own words
-   * WHEN its callback runs, and HOW it knows which animal to change.
-   *
-   * Note: When this TODO is complete, the eight cards will appear when you
-   * refresh the page. Clicking the buttons won't do anything yet. They
-   * start working after TODOs #2 and #3 are complete.
    */
 
   animalArray.forEach(function (animal) {
+    //creates animal cards
     const card = document.createElement("div");
     card.classList.add("animal-card");
 
     if (animal.adopted) {
       card.classList.add("adopted");
     }
-
+    // section for animal name,species,age, and avalability
     const name = document.createElement("h3");
     name.textContent = animal.name;
-
+    //.textcontent creates what information will be inside of the card. this one adds the species part
     const species = document.createElement("p");
     species.textContent = "Species: " + animal.species;
 
     const age = document.createElement("p");
     age.textContent = "Age: " + animal.age;
-
+    // button to adopt .create element makes what will be in side of card. .createelement("button") will make a button
     const status = document.createElement("p");
     status.textContent = animal.adopted ? "Adopted" : "Available";
-
+    // button to return
     const button = document.createElement("button");
     button.textContent = animal.adopted ? "Return" : "Adopt";
 
-    // The callback runs when the user clicks the button.
-    // It knows which animal to change because we pass that animal's ID.
+    // .addeventlistener waits for an event to happen so that it can give you what information you want. this one atatches to a button and waits for a click so it can give the animal ID.
     button.addEventListener("click", function () {
       toggleAdoption(animal.id);
     });
-
+    //these attatch the name, species,age, status, and buttons to the cards and then the cards to the animal list
     card.appendChild(name);
     card.appendChild(species);
     card.appendChild(age);
@@ -120,21 +101,13 @@ function displayAnimals(animalArray) {
 function toggleAdoption(animalId) {
   /*
    * TODO #2: Toggle the animal's adoption status.
-   *
-   * 1. Use find() to locate the animal whose id matches animalId.
-   * 2. If there is no matching animal, return from the function.
-   * 3. Change adopted to the opposite of its current value.
-   * 4. Call updateDisplay() to redraw the current view.
-   *
-   * Note: updateDisplay() is empty until you complete TODO #3. Until then,
-   * clicking a button changes the animal's adopted value, but the page
-   * won't redraw, so it will look like nothing happened.
    */
 
+  //this sets up the adopt and return function for the cards when the animal is adopted the display changes.
   const animal = animals.find(function (animal) {
     return animal.id === animalId;
   });
-
+  // allows functunality for adopt buttons
   if (!animal) {
     return;
   }
@@ -168,6 +141,37 @@ function updateDisplay() {
    * work. The filter buttons and sort menu won't do anything until TODO #5
    * is complete, because nothing changes activeFilter or activeSort yet.
    */
+  // .slice creates a copy of the animal array
+  let filteredAnimals = animals.slice();
+  // the function that defines filtered animals sorting them by avalability not leting you see animals that are adopted.
+  if (activeFilter === "available") {
+    filteredAnimals = filteredAnimals.filter(function (animal) {
+      return animal.adopted === false;
+    });
+  }
+  // the function that defines filteredanimals sorting them by if they are adopted not letting you see ones that are avalable.
+  if (activeFilter === "adopted") {
+    filteredAnimals = filteredAnimals.filter(function (animal) {
+      return animal.adopted === true;
+    });
+  }
+
+  if (activeSort === "name") {
+    filteredAnimals.sort(function (a, b) {
+      return a.name.localeCompare(b.name);
+    });
+  }
+
+  if (activeSort === "age") {
+    filteredAnimals.sort(function (a, b) {
+      return a.age - b.age;
+    });
+  }
+
+  // a copy is sorted so that it dosnt affect the original animals array
+
+  displayAnimals(filteredAnimals);
+  updateCount();
 }
 
 // ------------------------------------
@@ -177,21 +181,22 @@ function updateDisplay() {
 function updateCount() {
   /*
    * TODO #4: Show how many animals are still available.
-   *
-   * 1. Select the #animal-count paragraph.
-   * 2. Use filter() on the full animals array (not just the visible
-   *    cards) to find the animals that are not adopted.
-   * 3. Set the paragraph's textContent to a message like:
-   *
-   *      4 of 8 animals are available for adoption.
-   *
-   *    Calculate both numbers. Do not type 4 or 8 directly.
-   *
-   * Note: When this TODO is complete, the message appears when the page
-   * opens and changes every time an animal is adopted or returned.
    */
-}
 
+  // connects html file. avalableanimals uses . filter to filter adopted and avalable with true or false
+  const countParagraph = document.querySelector("#animal-count");
+
+  const availableAnimals = animals.filter(function (animal) {
+    return animal.adopted === false;
+  });
+
+  countParagraph.textContent =
+    availableAnimals.length +
+    " of " +
+    animals.length +
+    " animals are available for adoption.";
+}
+//.length counts amount of false(adopted)
 // ------------------------------------
 // Page Controls
 // ------------------------------------
@@ -203,18 +208,28 @@ const sortSelect = document.querySelector("#sort-animals");
 
 /*
  * TODO #5: Connect the controls to updateDisplay().
- *
- * Add click listeners to the three filter buttons. Each callback should set
- * activeFilter to "all", "available", or "adopted", then call
- * updateDisplay().
- *
- * Add a change listener to sortSelect. Its callback should copy
- * sortSelect.value into activeSort, then call updateDisplay().
- *
- * Note: When this TODO is complete, every part of the app should work.
- * Go back and test the filter and sort code you wrote in TODO #3.
  */
 
+// adds event listeners to all buttons making them functional. when click is heard it will callback to the other functions that were written to activate the button.
+allButton.addEventListener("click", function () {
+  activeFilter = "all";
+  updateDisplay();
+});
+
+availableButton.addEventListener("click", function () {
+  activeFilter = "available";
+  updateDisplay();
+});
+
+adoptedButton.addEventListener("click", function () {
+  activeFilter = "adopted";
+  updateDisplay();
+});
+
+sortSelect.addEventListener("change", function () {
+  activeSort = sortSelect.value;
+  updateDisplay();
+});
 // Display the original list and the count when the page first opens.
 displayAnimals(animals);
 updateCount();

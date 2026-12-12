@@ -59,13 +59,13 @@ written yet, so some features won't work until a later TODO is complete.
 This is expected and doesn't mean your code is wrong. Use this table to
 check what should work after each TODO:
 
-| After you complete… | What should work |
-| --- | --- |
-| TODO 1 | The eight animal cards appear. The buttons do nothing yet. |
-| TODO 2 | Nothing new is visible. Clicking a button changes the data, but the page doesn't redraw until TODO 3 is complete. |
-| TODO 3 | Adopt and Return work. The filter buttons and sort menu do nothing yet. |
-| TODO 4 | The available count appears and updates when you adopt or return an animal. |
-| TODO 5 | Everything works, including filtering and sorting. |
+| After you complete… | What should work                                                                                                  |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| TODO 1              | The eight animal cards appear. The buttons do nothing yet.                                                        |
+| TODO 2              | Nothing new is visible. Clicking a button changes the data, but the page doesn't redraw until TODO 3 is complete. |
+| TODO 3              | Adopt and Return work. The filter buttons and sort menu do nothing yet.                                           |
+| TODO 4              | The available count appears and updates when you adopt or return an animal.                                       |
+| TODO 5              | Everything works, including filtering and sorting.                                                                |
 
 If something in the table doesn't work at the right step, check the console
 for errors before you move on.
@@ -90,8 +90,8 @@ Create the card and its contents with DOM methods such as
 `document.createElement()`, `textContent`, `classList.add()`, and
 `append()` or `appendChild()`.
 
-**Required comment:** above your click listener, explain *when* its callback
-runs and *how* it knows which animal to change. (Hint: think back to closures
+**Required comment:** above your click listener, explain _when_ its callback
+runs and _how_ it knows which animal to change. (Hint: think back to closures
 in Assignment 2.)
 
 ### TODO 2: Adopt or return an animal
@@ -163,13 +163,13 @@ new result.
 Use these to check your work. All of them assume you have not adopted or
 returned anything since the last refresh.
 
-| Filter | Sort | Cards shown, in order |
-| --- | --- | --- |
-| All | Original order | Luna, Biscuit, Pepper, Moose, Charly, Bill, Chompers, Beowulf |
-| All | Name | Beowulf, Bill, Biscuit, Charly, Chompers, Luna, Moose, Pepper |
-| Available | Original order | Luna, Moose, Charly, Chompers |
-| Available | Age | Chompers, Luna, Charly, Moose |
-| Adopted | Age | Bill, Pepper, Biscuit, Beowulf |
+| Filter    | Sort           | Cards shown, in order                                         |
+| --------- | -------------- | ------------------------------------------------------------- |
+| All       | Original order | Luna, Biscuit, Pepper, Moose, Charly, Bill, Chompers, Beowulf |
+| All       | Name           | Beowulf, Bill, Biscuit, Charly, Chompers, Luna, Moose, Pepper |
+| Available | Original order | Luna, Moose, Charly, Chompers                                 |
+| Available | Age            | Chompers, Luna, Charly, Moose                                 |
+| Adopted   | Age            | Bill, Pepper, Biscuit, Beowulf                                |
 
 The count starts at **4 of 8 animals are available for adoption.**
 
