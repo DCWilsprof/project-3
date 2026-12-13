@@ -1,5 +1,7 @@
 "use strict";
 
+// AI disclosure: AI was used in the creation of most of this code and was used in the debugging process of this assignment. comments were made by Devin Wilson
+
 /*
  * Animal Adoption Board
  *
@@ -12,8 +14,9 @@
  * EXTRA CREDIT: If you build any extra credit features, list them here
  * (see README.md). Features that are not listed here will not be graded.
  *
- *   -
- *   -
+ *   - Remove animals from the board.
+ *   - Event delegation for Adopt, Return, and Remove buttons.
+ *   - Shelter statistics showing species counts and average age.
  */
 
 // ------------------------------------
@@ -79,16 +82,26 @@ function displayAnimals(animalArray) {
     const button = document.createElement("button");
     button.textContent = animal.adopted ? "Return" : "Adopt";
 
+    // Extra Credit #5: Add information so the event listener can identify the button.
+    button.dataset.action = "toggle";
+    button.dataset.id = animal.id;
+
+    // Extra Credit #4: Create a Remove button for each animal.
+    const removeButton = document.createElement("button");
+    removeButton.textContent = "Remove";
+    removeButton.dataset.action = "remove";
+    removeButton.dataset.id = animal.id;
+
     // .addeventlistener waits for an event to happen so that it can give you what information you want. this one atatches to a button and waits for a click so it can give the animal ID.
-    button.addEventListener("click", function () {
-      toggleAdoption(animal.id);
-    });
+    // Event delegation is used below, so individual buttons do not need their own click listeners.
+
     //these attatch the name, species,age, status, and buttons to the cards and then the cards to the animal list
     card.appendChild(name);
     card.appendChild(species);
     card.appendChild(age);
     card.appendChild(status);
     card.appendChild(button);
+    card.appendChild(removeButton);
 
     animalList.appendChild(card);
   });
@@ -116,6 +129,7 @@ function toggleAdoption(animalId) {
 
   updateDisplay();
 }
+
 // ------------------------------------
 // Filter, Sort, and Update
 // ------------------------------------
@@ -156,6 +170,7 @@ function updateDisplay() {
 
   displayAnimals(filteredAnimals);
   updateCount();
+  updateStats();
 }
 
 // ------------------------------------
@@ -181,6 +196,94 @@ function updateCount() {
     " animals are available for adoption.";
 }
 //.length counts amount of false(adopted)
+
+// ------------------------------------
+// Extra Credit #4: Remove Animals
+// ------------------------------------
+
+function removeAnimal(animalId) {
+  // Finds the animal that matches the ID.
+  const animalIndex = animals.findIndex(function (animal) {
+    return animal.id === animalId;
+  });
+
+  if (animalIndex === -1) {
+    return;
+  }
+
+  animals.splice(animalIndex, 1);
+
+  updateDisplay();
+}
+
+// ------------------------------------
+// Extra Credit #5: Event Delegation
+// ------------------------------------
+
+// this event listener controlls the adopt, return, and remove buttons when there clicked
+const animalList = document.querySelector("#animal-list");
+
+animalList.addEventListener("click", function (event) {
+  const button = event.target.closest("button");
+
+  if (!button || !animalList.contains(button)) {
+    return;
+  }
+
+  // finds the animal id and the action from the button
+  const animalId = Number(button.dataset.id);
+  const action = button.dataset.action;
+
+  if (action === "toggle") {
+    toggleAdoption(animalId);
+  }
+
+  if (action === "remove") {
+    removeAnimal(animalId);
+  }
+});
+
+// ------------------------------------
+// Extra Credit #6: Shelter Statistics
+// ------------------------------------
+
+function updateStats() {
+  const statsDisplay = document.querySelector("#stats-display");
+
+  // .reduce Counts the number of each species
+  const speciesCounts = animals.reduce(function (counts, animal) {
+    counts[animal.species] = (counts[animal.species] || 0) + 1;
+    return counts;
+  }, {});
+
+  // Function to find avalable animals
+  const availableAnimals = animals.filter(function (animal) {
+    return animal.adopted === false;
+  });
+
+  // .reduce helps to calculate the average age of the avalible animals
+  const totalAge = availableAnimals.reduce(function (total, animal) {
+    return total + animal.age;
+  }, 0);
+
+  let averageAge = "N/A";
+
+  if (availableAnimals.length > 0) {
+    averageAge = (totalAge / availableAnimals.length).toFixed(1);
+  }
+
+  // statusdisplay.textcontent displays the statistics of the animals inside the shelter
+  statsDisplay.textContent =
+    "Cats: " +
+    (speciesCounts.cat || 0) +
+    " | Dogs: " +
+    (speciesCounts.dog || 0) +
+    " | Rabbits: " +
+    (speciesCounts.rabbit || 0) +
+    " | Average age of available animals: " +
+    averageAge;
+}
+
 // ------------------------------------
 // Page Controls
 // ------------------------------------
@@ -214,6 +317,6 @@ sortSelect.addEventListener("change", function () {
   activeSort = sortSelect.value;
   updateDisplay();
 });
+
 // Display the original list and the count when the page first opens.
-displayAnimals(animals);
-updateCount();
+updateDisplay();
